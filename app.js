@@ -609,4 +609,5 @@ if (typeof document !== "undefined") (function () {
   /* ---------- init ---------- */
   buildDemoButtons();
   refreshMode();
+  if (DEMOS.length) showDemo(DEMOS[0].id); // open on a filled-in example so the page is never empty
 })();
