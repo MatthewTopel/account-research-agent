@@ -194,6 +194,12 @@ input[aria-invalid="true"] { background: #fff0f5; }
 
 .conf-level { display: inline-block; margin-bottom: 10px; }
 
+.model-label { font-family: var(--mono); font-weight: 600; font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.banner-warn {
+  background: #ffe066; border: var(--border); border-radius: 16px; padding: 12px 16px;
+  font-weight: 700; margin: 0 0 18px;
+}
+
 /* Phones */
 @media (max-width: 720px) {
   body { font-size: 16px; }
@@ -219,6 +225,7 @@ input[aria-invalid="true"] { background: #fff0f5; }
   .tile h3 { break-after: avoid; }
   .tile li { margin-bottom: 4pt; }
   .why { font-size: 9.5pt; }
+  .banner-warn { -webkit-print-color-adjust: exact; print-color-adjust: exact; border-width: 1.5px; padding: 6pt 10pt; margin-bottom: 8pt; }
   .tile { padding: 10pt 12pt; border-width: 1.5px; border-radius: 10px; box-shadow: none;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .tile h3 { font-size: 13pt; margin-bottom: 6pt; }

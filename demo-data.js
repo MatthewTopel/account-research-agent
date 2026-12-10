@@ -1,292 +1,294 @@
-// PLACEHOLDER DEMO DATA: to be replaced with real Gemini output before publishing
-//
-// Each demo has:
-//   input:  what the SDR typed
-//   result: the brief, shaped EXACTLY like the live Gemini JSON
-//   sources: the "Sources" list (live mode fills this from Gemini's grounding metadata)
-// Facts are kept deliberately general. Verify anything before using it on a real call.
+// Real Gemini output, generated 2026-12-10 with gemini-flash-lite-latest. Inputs are the demo examples in this file.
+// Generated WITHOUT Google Search (search is not included on the free tier), so treat facts as unverified.
 
 window.DEMO_DATA = [
   {
-    id: "gusto",
-    input: { company: "Gusto", domain: "gusto.com", offer: "an HR compliance training platform" },
-    sources: [
-      { title: "gusto.com", uri: "https://gusto.com" }
-    ],
-    result: {
-      company: "Gusto",
-      snapshot: {
-        what_they_sell: "Cloud payroll, benefits and HR software, plus related services like time tracking and hiring tools.",
-        who_they_sell_to: "Small and mid-sized US businesses, often sold alongside accountants and bookkeepers who manage clients' payroll.",
-        size_stage: "Large, venture-backed private company; exact current headcount unknown.",
-        hq: "San Francisco, California (verify)"
+    "id": "gusto",
+    "input": {
+      "company": "Gusto",
+      "domain": "gusto.com",
+      "offer": "an HR compliance training platform"
+    },
+    "model": "gemini-flash-lite-latest",
+    "search": false,
+    "sources": [],
+    "result": {
+      "company": "Gusto",
+      "snapshot": {
+        "what_they_sell": "Cloud-based payroll, benefits, and human resources management software for small and medium-sized businesses.",
+        "who_they_sell_to": "Small and medium-sized business owners, founders, and HR administrators.",
+        "size_stage": "Private, late-stage venture-backed, headcount range roughly 1,000 to 5,000 employees.",
+        "hq": "San Francisco, California"
       },
-      triggers: [
+      "triggers": [
         {
-          headline: "Keeps expanding beyond payroll into a broader HR platform for small businesses.",
-          why_it_matters: "More HR features means more HR and compliance questions from customers, and more internal training needs for their own support teams."
-        },
-        {
-          headline: "Serves employers across many US states, each with its own employment rules.",
-          why_it_matters: "Multi-state compliance is a constant moving target, so training content has to stay current for both employees and customer-facing teams."
-        },
-        {
-          headline: "Large partner program with accounting firms.",
-          why_it_matters: "Partners need to be trained too. A compliance training angle could cover both internal teams and the partner channel."
+          "headline": "Continued expansion of integrated financial and HR services for small businesses",
+          "why_it_matters": "As Gusto adds more modules to its platform, maintaining seamless compliance training across expanding feature sets becomes increasingly complex."
         }
       ],
-      pains: [
+      "pains": [
         {
-          pain: "Keeping support and advisor teams current on changing state and federal employment rules.",
-          tie_in: "A compliance training platform can push short, updated modules when rules change instead of rebuilding internal docs."
+          "pain": "Managing compliance training and regulatory updates across multiple jurisdictions for a growing internal team.",
+          "tie_in": "Our HR compliance training platform centralizes state-specific requirements to reduce administrative overhead and ensure team-wide completion."
         },
         {
-          pain: "Proving that employees actually completed required training (for example harassment prevention, where some states require it).",
-          tie_in: "Completion tracking and audit-ready reports reduce manual follow-up by HR."
+          "pain": "Risk of employee non-compliance with evolving workplace policies and labor standards.",
+          "tie_in": "Automated tracking and engaging modules ensure every employee completes mandatory compliance training on schedule."
         },
         {
-          pain: "Their small-business customers ask for compliance help that Gusto may not want to build itself.",
-          tie_in: "Possible partnership or embedded-content conversation, not only an internal-use sale."
+          "pain": "Spending excessive HR hours on manual training assignments, reminders, and audit preparation.",
+          "tie_in": "Our platform automates reminders and reporting, freeing up HR bandwidth for strategic initiatives."
         }
       ],
-      personas: [
-        { title: "Head of People / VP People Operations", why_they_care: "Owns internal compliance training and is on the hook if it lapses." },
-        { title: "Director of Learning & Development", why_they_care: "Owns the training stack and wants content that stays current without extra headcount." },
-        { title: "Head of Customer Support / Support Enablement", why_they_care: "Support reps answer compliance-adjacent questions daily and need fast, accurate training." },
-        { title: "Head of Partnerships", why_they_care: "Could bundle compliance training into the offer for small-business customers or accounting partners." }
-      ],
-      openers: [
+      "personas": [
         {
-          text: "Gusto helps small businesses run payroll across many states. Curious how your own support team stays current when state employment rules change mid-year?",
-          fact_used: "Multi-state payroll and HR for small businesses"
+          "title": "Head of Human Resources",
+          "why_they_care": "They are directly responsible for internal compliance, workplace safety, and reducing organizational risk."
         },
         {
-          text: "Saw Gusto keeps adding HR tools beyond payroll. When customers ask compliance questions, how do you make sure every advisor gives the same answer?",
-          fact_used: "Expansion from payroll into broader HR"
+          "title": "Chief People Officer",
+          "why_they_care": "They focus on scaling company culture and ensuring that employee onboarding and training processes remain compliant as headcount grows."
         },
         {
-          text: "Gusto works closely with accounting firms. Have you thought about compliance training as something you offer partners, not just your own team?",
-          fact_used: "Accountant and bookkeeper partner program"
+          "title": "Compliance Manager",
+          "why_they_care": "They manage the day-to-day regulatory requirements and need reliable audit trails for completed training."
         }
       ],
-      discovery_questions: [
-        "How do you roll out compliance training to employees today, and who owns it?",
-        "When a state rule changes, how long does it take before your support team is trained on it?",
-        "How do you track and prove training completion if someone asks for records?",
-        "Do customers ever ask you for compliance training or guidance you do not offer today?",
-        "If you could fix one thing about how training works now, what would it be?"
-      ],
-      objections: [
+      "openers": [
         {
-          objection: "We already have an LMS.",
-          response: "Makes sense. Most teams keep their LMS. The question is who keeps the compliance content current. We can plug into what you already have."
+          "text": "Since Gusto provides HR and payroll tools to thousands of growing businesses, keeping internal teams aligned on changing compliance standards across multiple states must require significant coordination. How do you currently track completion rates?",
+          "fact_used": "Gusto provides HR and payroll tools to growing businesses."
         },
         {
-          objection: "We are an HR company, we build this stuff ourselves.",
-          response: "Fair. Building the platform is different from keeping 50 states' worth of content updated. Worth 15 minutes to see what that maintenance costs you?"
+          "text": "Operating out of San Francisco while supporting distributed teams creates unique multi-state compliance challenges. How are you currently managing mandatory training updates for employees in different regions?",
+          "fact_used": "Gusto is headquartered in San Francisco, California."
         },
         {
-          objection: "Not a priority this quarter.",
-          response: "Understood. When does the next round of required training come up? I can follow up a month before that."
+          "text": "As Gusto continues to scale its internal headcount alongside its platform offerings, ensuring every employee stays up to date on compliance training can be a heavy lift for HR. What does your current tracking process look like?",
+          "fact_used": "Gusto is a late-stage private company with a large employee headcount."
         }
       ],
-      confidence: {
-        level: "medium",
-        note: "Placeholder demo brief. General facts about Gusto's product are widely known; anything about current priorities is an educated guess.",
-        verify: [
-          "Current headquarters and headcount",
-          "Which HR products are live today vs. announced",
-          "Whether they already use a compliance training vendor"
+      "discovery_questions": [
+        "How do you currently track employee completion rates for mandatory compliance training?",
+        "What is your current process for updating training materials when employment regulations change?",
+        "How much time does your HR team spend on manual training reminders and follow-ups?",
+        "What kind of audit trails or reporting do you need to provide to leadership regarding compliance?",
+        "How does your team handle compliance training for employees joining in different states?"
+      ],
+      "objections": [
+        {
+          "objection": "We already have internal resources and documents for employee training.",
+          "response": "Internal documents are a great start, but keeping them updated across multiple jurisdictions can be tough. Would you be open to a brief look at how we automate state-specific updates?"
+        },
+        {
+          "objection": "We use our existing HRIS platform for basic tracking.",
+          "response": "Standard HRIS tools are great for general data, but they often lack specialized compliance course libraries and automated audit reporting. Can I show you how we integrate with existing setups?"
+        },
+        {
+          "objection": "We do not have the budget for a dedicated training platform right now.",
+          "response": "That makes sense. Many teams start by evaluating the administrative hours spent on manual tracking versus automated compliance. Would it make sense to review this next quarter?"
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "note": "Gusto's core business model as an HR and payroll software provider for SMBs is well-documented and stable.",
+        "verify": [
+          "Exact current headcount range",
+          "Current internal HR software stack used for training administration"
         ]
       }
     }
   },
-
   {
-    id: "toast",
-    input: { company: "Toast", domain: "toasttab.com", offer: "a restaurant analytics tool" },
-    sources: [
-      { title: "pos.toasttab.com", uri: "https://pos.toasttab.com" }
-    ],
-    result: {
-      company: "Toast",
-      snapshot: {
-        what_they_sell: "A restaurant platform: point-of-sale hardware and software, payments, online ordering, payroll and other restaurant operations tools.",
-        who_they_sell_to: "Restaurants of all sizes, from single locations to multi-location groups and chains.",
-        size_stage: "Publicly traded company (NYSE: TOST); exact current customer count unknown.",
-        hq: "Boston, Massachusetts (verify)"
+    "id": "toast",
+    "input": {
+      "company": "Toast",
+      "domain": "toasttab.com",
+      "offer": "a restaurant analytics tool"
+    },
+    "model": "gemini-flash-lite-latest",
+    "search": false,
+    "sources": [],
+    "result": {
+      "company": "Toast, Inc.",
+      "snapshot": {
+        "what_they_sell": "A cloud-based restaurant management software platform built on a proprietary hardware system, offering POS, payment processing, and operational tools.",
+        "who_they_sell_to": "Restaurants, cafes, bars, and other food service establishments.",
+        "size_stage": "Public company (NYSE: TOST) with thousands of employees.",
+        "hq": "Boston, Massachusetts"
       },
-      triggers: [
+      "triggers": [
         {
-          headline: "Public company that reports on growth in restaurant locations every quarter.",
-          why_it_matters: "Public filings and earnings calls tell you exactly what leadership is focused on. Quote their own priorities back to them."
-        },
-        {
-          headline: "Product suite keeps widening beyond the POS (ordering, payroll, marketing and more).",
-          why_it_matters: "More products means more data. That makes analytics a partnership or integration story, not only a competing tool."
-        },
-        {
-          headline: "Has its own reporting and analytics features inside the platform.",
-          why_it_matters: "You are not selling 'analytics' in general. You need a sharp answer to 'what do you do that Toast's built-in reports do not?'"
+          "headline": "Continued expansion into enterprise restaurant groups and international markets",
+          "why_it_matters": "Scaling operations across multiple locations increases the complexity of analyzing menu profitability and labor costs across sites."
         }
       ],
-      pains: [
+      "pains": [
         {
-          pain: "Restaurant customers want insights across locations and tools, not only inside the POS.",
-          tie_in: "A deeper analytics tool could be offered as an integration or marketplace partner, adding value to Toast's ecosystem."
+          "pain": "Difficulty centralizing data from multiple restaurant locations to identify menu item profitability.",
+          "tie_in": "Our restaurant analytics tool aggregates multi-location sales data in real time, making it easy to spot margin leaks and high-performing dishes."
         },
         {
-          pain: "Building advanced analytics for every restaurant segment competes with other roadmap priorities.",
-          tie_in: "Partnering can cover niche use cases Toast does not want to build itself."
+          "pain": "High labor costs relative to sales volume making scheduling inefficient.",
+          "tie_in": "Our analytics platform correlates labor hours with sales trends so restaurant operators can optimize shift scheduling without hurting service."
         },
         {
-          pain: "Retaining restaurants in a competitive POS market.",
-          tie_in: "Better insights help restaurants make more money, which helps them stay on the platform."
+          "pain": "Siloed reporting tools that require manual exporting and spreadsheet manipulation.",
+          "tie_in": "We automate reporting workflows, cutting down hours spent on manual data consolidation so operators can focus on guest experience."
         }
       ],
-      personas: [
-        { title: "Head of Partnerships / Integrations", why_they_care: "Owns the partner ecosystem and decides which tools integrate with the platform." },
-        { title: "Product Manager, Reporting & Analytics", why_they_care: "Owns the built-in reporting roadmap and knows where the gaps are." },
-        { title: "VP Customer Success (Enterprise / Multi-location)", why_they_care: "Larger restaurant groups ask for deeper insights; retention is their number." },
-        { title: "Director of Product Marketing", why_they_care: "Needs proof points that restaurants grow on Toast." }
-      ],
-      openers: [
+      "personas": [
         {
-          text: "Toast already gives restaurants built-in reports. When a multi-location group asks for more than that, what do you point them to today?",
-          fact_used: "Toast has built-in reporting features"
+          "title": "Chief Financial Officer",
+          "why_they_care": "They need clear visibility into operational margins and cash flow across all restaurant units."
         },
         {
-          text: "Toast has grown well past the POS into ordering and payroll. Is anyone stitching that data together for your bigger restaurant groups?",
-          fact_used: "Product suite beyond POS"
+          "title": "VP of Operations",
+          "why_they_care": "They want to streamline processes and reduce waste across front-of-house and back-of-house teams."
         },
         {
-          text: "Saw Toast has a partner ecosystem. We help restaurants act on their sales data. Worth a quick look at whether we fit as an integration?",
-          fact_used: "Partner and integration ecosystem"
+          "title": "Director of Culinary Operations",
+          "why_they_care": "They need accurate data on food costs and menu item popularity to price dishes effectively."
         }
       ],
-      discovery_questions: [
-        "What do your largest restaurant customers ask for that built-in reporting does not cover yet?",
-        "How do you decide which analytics tools get a partner integration?",
-        "When a multi-location customer churns, does reporting ever come up as a reason?",
-        "Who owns the reporting roadmap, and what is on it for the next two quarters?",
-        "How would you measure whether an analytics partner made restaurants more successful?"
-      ],
-      objections: [
+      "openers": [
         {
-          objection: "We have our own analytics.",
-          response: "You do, and it covers the basics well. We focus on the deeper questions your biggest groups ask. We would extend it, not replace it."
+          "text": "Since Toast is headquartered in Boston and supports thousands of restaurants scaling their operations, how are your teams currently analyzing cross-location menu profitability without getting bogged down in manual spreadsheets?",
+          "fact_used": "Toast is headquartered in Boston, Massachusetts."
         },
         {
-          objection: "We get a lot of partnership requests.",
-          response: "I bet. That is why I would start with one customer segment and one metric. If it does not move, we part ways."
+          "text": "As Toast helps restaurants navigate complex POS data needs, I wanted to connect regarding how your internal teams track real-time labor efficiency against shifting sales volumes.",
+          "fact_used": "Toast offers a cloud-based restaurant management software platform."
         },
         {
-          objection: "Send me something.",
-          response: "Happy to. So I send the right thing: is this more of a partnerships question or a product roadmap question for you?"
+          "text": "Knowing that Toast operates as a publicly traded restaurant technology leader, how do your internal analytical tools handle data consolidation when restaurant groups scale up their location counts?",
+          "fact_used": "Toast is a public company traded on the NYSE."
         }
       ],
-      confidence: {
-        level: "medium",
-        note: "Placeholder demo brief. Toast's core product and public-company status are well known; roadmap and partner priorities are assumptions to test on the call.",
-        verify: [
-          "Latest quarterly results and stated priorities",
-          "Current analytics and reporting features",
-          "How their partner/integration program works today"
+      "discovery_questions": [
+        "How much time does your team spend manually combining reporting data from different restaurant locations?",
+        "What systems do you currently use to evaluate which menu items drive the highest actual profit margins?",
+        "How do store managers currently access labor and sales analytics during active shifts?",
+        "What challenges do you face when trying to forecast inventory needs based on historical point-of-sale data?",
+        "If you could instantly surface one hidden margin leak across your operations today, what would it be?"
+      ],
+      "objections": [
+        {
+          "objection": "We already have reporting features built into our existing software.",
+          "response": "Built-in reports are a great start, but do they allow you to easily cross-reference labor efficiency with menu item margins in a single view? Let us show you a quick comparison on our next call."
+        },
+        {
+          "objection": "Our restaurant clients are too busy to adopt another analytics tool.",
+          "response": "That is exactly why our tool automates the heavy lifting without requiring manual data entry from busy floor staff. Would you be open to a brief walkthrough to see how it saves time?"
+        },
+        {
+          "objection": "We do not have the budget for additional software right now.",
+          "response": "Understood. Our tool typically uncovers hidden margin leaks that help pay for the subscription within the first few quarters. Can we review a sample workflow to see if the value aligns with your priorities?"
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "note": "Toast is a well-known public restaurant technology company, making high-level facts reliable.",
+        "verify": [
+          "Current internal analytics tool priorities",
+          "Exact decision-making structure for internal data tooling"
         ]
       }
     }
   },
-
   {
-    id: "hubspot",
-    input: { company: "HubSpot", domain: "hubspot.com", offer: "a sales-call coaching tool" },
-    sources: [
-      { title: "hubspot.com", uri: "https://www.hubspot.com" }
-    ],
-    result: {
-      company: "HubSpot",
-      snapshot: {
-        what_they_sell: "A customer platform with marketing, sales, service, content and operations software (the 'Hubs'), plus a CRM.",
-        who_they_sell_to: "Mostly small and mid-sized businesses, increasingly larger companies too.",
-        size_stage: "Publicly traded company (NYSE: HUBS); large global workforce, exact number unknown.",
-        hq: "Cambridge, Massachusetts (verify)"
+    "id": "hubspot",
+    "input": {
+      "company": "HubSpot",
+      "domain": "hubspot.com",
+      "offer": "a sales-call coaching tool"
+    },
+    "model": "gemini-flash-lite-latest",
+    "search": false,
+    "sources": [],
+    "result": {
+      "company": "HubSpot",
+      "snapshot": {
+        "what_they_sell": "A cloud-based CRM platform encompassing marketing, sales, customer service, and content management software.",
+        "who_they_sell_to": "Businesses ranging from small startups to large enterprises looking to scale their inbound marketing and sales operations.",
+        "size_stage": "Public company (NYSE: HUBS) with several thousand employees globally.",
+        "hq": "Cambridge, Massachusetts"
       },
-      triggers: [
+      "triggers": [
         {
-          headline: "Has been adding AI features across its products.",
-          why_it_matters: "AI is top of mind for leadership. Frame call coaching as practical AI that makes reps better, not as another dashboard."
-        },
-        {
-          headline: "Runs a large sales organization selling to SMB and mid-market.",
-          why_it_matters: "Big rep teams mean ramp time and consistency matter. Coaching at scale is a real operational problem for them."
-        },
-        {
-          headline: "Large partner and app marketplace ecosystem.",
-          why_it_matters: "Two doors: sell to their internal sales team, or integrate so HubSpot customers can use your coaching inside the CRM."
+          "headline": "Continued expansion of enterprise-tier market presence",
+          "why_it_matters": "As sales teams grow to handle larger accounts, onboarding reps and maintaining messaging consistency becomes a priority, making call coaching critical."
         }
       ],
-      pains: [
+      "pains": [
         {
-          pain: "Coaching every rep consistently when managers have limited time.",
-          tie_in: "A call-coaching tool scores calls and flags moments so managers coach the 3 calls that matter, not 30."
+          "pain": "Inconsistent rep performance across a growing outbound sales team",
+          "tie_in": "Our sales-call coaching tool analyzes talk tracks and highlights best practices, helping managers scale effective behaviors across the entire team."
         },
         {
-          pain: "Getting new reps ramped fast.",
-          tie_in: "Practice and feedback on real calls can shorten ramp without adding enablement headcount."
+          "pain": "Slow onboarding timelines for new sales reps hitting the phones",
+          "tie_in": "The tool provides real-time call insights and playback, allowing new reps to ramp up faster and learn from top-performing peers."
         },
         {
-          pain: "Keeping messaging consistent across regions and segments.",
-          tie_in: "Coaching can track whether reps hit key talk tracks and questions on every call."
+          "pain": "Lack of visibility into what is actually being said on prospect calls",
+          "tie_in": "Automated call recording and transcription surface key objection-handling moments so sales leaders can coach proactively."
         }
       ],
-      personas: [
-        { title: "VP / Director of Sales Enablement", why_they_care: "Owns onboarding, coaching programs and ramp time." },
-        { title: "Regional Sales Director", why_they_care: "Carries a number and needs managers to coach more reps in less time." },
-        { title: "Sales Manager (SMB or Mid-Market)", why_they_care: "Day-to-day coach; feels the time crunch the most." },
-        { title: "Head of App Marketplace / Partnerships", why_they_care: "Decides whether a coaching integration adds value for HubSpot customers." }
-      ],
-      openers: [
+      "personas": [
         {
-          text: "HubSpot has been putting AI across its products. How is your own sales team using AI to coach reps on live calls today?",
-          fact_used: "AI features being added across products"
+          "title": "VP of Global Sales",
+          "why_they_care": "They are responsible for quota attainment across large distributed teams and need visibility into rep execution."
         },
         {
-          text: "HubSpot runs a big SMB sales team. When a manager has 10 reps, how do they pick which calls to review each week?",
-          fact_used: "Large sales organization selling to SMB"
+          "title": "Sales Enablement Manager",
+          "why_they_care": "They design training programs and want tools that measure whether rep coaching actually improves call outcomes."
         },
         {
-          text: "Your app marketplace is huge. We coach reps on their calls. Ever looked at call coaching as something HubSpot customers could get inside the CRM?",
-          fact_used: "Large app marketplace ecosystem"
+          "title": "Sales Development Manager",
+          "why_they_care": "They manage high-volume outbound prospecting teams where call quality directly impacts pipeline generation."
         }
       ],
-      discovery_questions: [
-        "How do managers decide which calls to review today, and how long does that take?",
-        "How long does it take a new rep to hit full productivity, and what slows it down?",
-        "What tools do you already use for call recording or conversation intelligence?",
-        "How do you know if reps are actually using the talk tracks enablement teaches?",
-        "If coaching got 2x faster for managers, what would they do with the extra time?"
-      ],
-      objections: [
+      "openers": [
         {
-          objection: "HubSpot already has call recording and conversation features.",
-          response: "True, and we work alongside it. Recording tells you what happened. We focus on what the rep should do differently next call."
+          "text": "Since HubSpot is continuously scaling its sales organization to target larger accounts, how are you currently ensuring that every outbound rep maintains a consistent, effective pitch on live calls?",
+          "fact_used": "HubSpot is a public company expanding its enterprise-tier presence."
         },
         {
-          objection: "We have a big enablement team already.",
-          response: "That is exactly who we help. We give them data on every call so they spend time on the right reps."
+          "text": "Operating out of Cambridge with a large sales force brings unique onboarding challenges. How quickly are your new outbound reps able to master objection handling using your current training setup?",
+          "fact_used": "HubSpot is headquartered in Cambridge, Massachusetts."
         },
         {
-          objection: "Budget is locked.",
-          response: "Got it. When does planning start for next year? I would rather show you a small pilot now so you have proof when budget opens."
+          "text": "As HubSpot grows its CRM and sales software footprint, scaling coaching across a massive team can be tough. Are your frontline managers currently able to review enough rep calls each week?",
+          "fact_used": "HubSpot provides a major CRM and sales software platform."
         }
       ],
-      confidence: {
-        level: "medium",
-        note: "Placeholder demo brief. HubSpot's product lineup and public status are well known; internal sales team structure and tooling are assumptions.",
-        verify: [
-          "Which conversation-intelligence features HubSpot already ships",
-          "Whether their internal sales team uses a third-party coaching tool",
-          "Current AI announcements and product names"
+      "discovery_questions": [
+        "How do your sales managers currently identify which reps need help with specific objections?",
+        "What does your current workflow look like for reviewing and providing feedback on recorded sales calls?",
+        "How much time do sales enablement leads spend listening to calls manually to build training content?",
+        "What impact does inconsistent pitch delivery have on your early-stage pipeline conversion rates?",
+        "How do you currently measure whether sales coaching sessions are actually changing rep behavior on the phones?"
+      ],
+      "objections": [
+        {
+          "objection": "We already use built-in recording features in our CRM.",
+          "response": "CRM recording stores the audio, but does it automatically highlight key coaching moments and objection patterns? Would you be open to a brief look at how we surface those insights faster?"
+        },
+        {
+          "objection": "Our sales team is too busy to adopt a new coaching tool right now.",
+          "response": "That is exactly why automation helps—it reduces the time managers spend searching for calls to review. Can we schedule a 10-minute demo next week to show you how it saves time?"
+        },
+        {
+          "objection": "We build our own internal training processes.",
+          "response": "Internal frameworks are great for baseline knowledge, but how do you scale that coaching as the team grows? Let's take a quick look at how other teams complement their internal training with automated insights."
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "note": "HubSpot is a well-documented public tech company, making its general business model and organizational structure reliable.",
+        "verify": [
+          "Current sales leadership structure and specific titles within the target division",
+          "Exact internal tech stack used for sales training and call recording"
         ]
       }
     }

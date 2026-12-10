@@ -1,6 +1,6 @@
 # Account Research Agent
 
-Type a company name. Get a one-page pre-call account brief in about 30 seconds, built from live Google Search results.
+Type a company name. Get a one-page pre-call account brief in about 30 seconds, written by Google Gemini.
 
 Live demo: (link added at publish)
 
@@ -23,24 +23,25 @@ The brief follows the order a rep actually uses it in:
 7. **Likely objections + short responses**: so the first "not interested" is not the end of the call.
 8. **Confidence / verify these facts**: what the AI is unsure about. AI research is a first draft, not the truth.
 
-Every live brief lists its **Sources**. If Google Search returns nothing, the brief says so in red: "No live sources returned: verify before using."
+When live search is available, every brief lists its **Sources**. When it is not (Gemini's free tier), the brief shows a yellow warning that it comes from the AI's built-in knowledge only, and every fact needs checking.
 
 ## How it works
 
 - You type a company, an optional website domain, and an optional one-line "what I sell".
-- The browser calls Google's Gemini API with the **Google Search grounding** tool turned on, so the model searches the web before answering.
-- The prompt tells the model never to invent facts, numbers or people, to say "unknown" when it is not sure, and to return strict JSON.
-- The page parses that JSON and lays it out as a printable one-page brief, with copy buttons on each opener, a "Copy whole brief" button, and a print-friendly layout (Print / Save as PDF).
-- **Demo mode** (no key) shows 3 saved example briefs: Gusto, Toast and HubSpot.
+- The browser calls Google's Gemini API (Gemini Flash, falling back to Flash-Lite automatically if a model is busy or unavailable).
+- It first asks for **Google Search grounding**, so the model can search the web before answering. Gemini's free tier does not include search, so on a free key that request is refused, and the tool automatically re-asks **without search**. That brief is clearly labeled: a yellow banner says it uses the AI's built-in knowledge only, and Sources shows "No live sources (free tier)".
+- The prompt tells the model never to invent facts, numbers or people, to say "unknown" when it is not sure, and to return strict JSON. Without search, it is also told to stick to widely known facts and keep triggers general.
+- The page lays the JSON out as a printable brief, shows which model wrote it, and adds copy buttons on each opener, a "Copy whole brief" button, and a print-friendly layout (Print / Save as PDF).
+- **Demo mode** (no key) shows 3 saved briefs (Gusto, Toast and HubSpot). They are real Gemini output generated with a free key, so they were written without live search. Treat them as examples, not verified facts.
 
 ## Run it yourself
 
 1. Download or clone this repo.
 2. Open `index.html` in your browser. No install, no server.
-3. Demo mode works right away. For live research, get a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and paste it into "Use your own free Gemini key". The key is stored only in your browser's localStorage.
+3. Demo mode works right away. To research any company, get a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and paste it into "Use your own free Gemini key". The key is stored only in your browser's localStorage.
 
 ## Tech
 
 - Vanilla HTML, CSS and JavaScript. No frameworks, no build step.
-- Google Gemini API (`gemini-2.5-flash`) with Google Search grounding, called straight from the browser.
+- Google Gemini API, called straight from the browser: Gemini Flash / Flash-Lite with automatic fallback. Google Search grounding is used when the key's plan allows it.
 - Cost: $0 on Gemini's free tier. No tracking or analytics.
