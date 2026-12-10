@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Research Agent · Matthew Topel</title>
+  <meta name="description" content="Type a company name. Get a 1-page pre-call account brief in about 30 seconds, built with Google Gemini and live Google Search.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">Account Research Agent</span>
+    </div>
+    <nav class="header-links" aria-label="About the author">
+      <a href="https://matthewtopel.com" target="_blank" rel="noopener">by Matthew Topel</a>
+      <a href="https://github.com/MatthewTopel" target="_blank" rel="noopener" class="pill-link">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="label">Pre-call prep · SDR toolkit</p>
+      <h1>15 minutes of account research, done in <mark>30 seconds</mark>.</h1>
+      <p class="lede">Type a company. Get a one-page brief: what they do, what changed recently, who to call, what to say, and what they will push back on. Live mode searches Google so the facts are current, and every brief lists its sources.</p>
+    </section>
+
+    <section class="card input-card" aria-labelledby="input-title">
+      <div class="mode-row">
+        <h2 id="input-title" class="card-title">Research an account</h2>
+        <span id="mode-badge" class="mode-badge demo">Demo mode</span>
+      </div>
+
+      <div class="demo-picker" id="demo-picker">
+        <p class="label">Try a saved example (no key needed)</p>
+        <div class="demo-buttons" id="demo-buttons" role="group" aria-label="Demo examples"></div>
+      </div>
+
+      <form id="research-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="company">Company name <span class="req">required</span></label>
+            <input id="company" name="company" type="text" autocomplete="off" placeholder="e.g. Gusto" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="domain">Website domain <span class="opt">optional</span></label>
+            <input id="domain" name="domain" type="text" autocomplete="off" placeholder="e.g. gusto.com" maxlength="120">
+          </div>
+          <div class="field field-wide">
+            <label for="offer">What I sell, in one line <span class="opt">optional</span></label>
+            <input id="offer" name="offer" type="text" autocomplete="off" placeholder="e.g. an HR compliance training platform" maxlength="200">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn" id="run-btn">Build the brief</button>
+          <p class="hint" id="run-hint">No key saved, so this shows the closest demo. Add a key below for live research.</p>
+        </div>
+      </form>
+
+      <details class="key-box" id="key-box">
+        <summary>Use your own free Gemini key (live mode)</summary>
+        <div class="key-inner">
+          <p class="small">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. It is saved only in this browser (localStorage) and sent only to Google's Gemini API.</p>
+          <div class="key-row">
+            <label for="api-key" class="sr-only">Gemini API key</label>
+            <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini API key">
+            <button type="button" class="btn btn-small" id="save-key">Save key</button>
+            <button type="button" class="btn btn-small btn-ghost" id="clear-key">Clear</button>
+          </div>
+          <p class="small" id="key-status" role="status"></p>
+        </div>
+      </details>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <section id="empty" class="empty card">
+      <p class="label">Nothing here yet</p>
+      <p>Pick a demo above, or type a company and hit <strong>Build the brief</strong>.</p>
+    </section>
+
+    <article id="brief" class="brief" hidden aria-labelledby="brief-title"></article>
+  </main>
+
+  <footer class="site-footer">
+    Built by <a href="https://matthewtopel.com" target="_blank" rel="noopener">Matthew Topel</a> · Powered by Google Gemini (free tier)
+  </footer>
+
+  <script src="demo-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
