@@ -2,7 +2,7 @@
 
 Type a company name. Get a one-page pre-call account brief in about 30 seconds, written by Google Gemini.
 
-Live demo: (link added at publish)
+**Live demo:** https://matthewtopel.github.io/account-research-agent/
 
 ![screenshot](screenshot.png)
 
