@@ -122,7 +122,9 @@ const ARA_CORE = (function () {
   }
 
   // Shape-only cleanup: make sure every field exists and lists are the right length.
-  function normalizeBrief(r) {
+  // Without live search, confidence is capped at "medium".
+  function normalizeBrief(r, opts) {
+    const noSearch = !!opts && opts.search === false;
     r = r && typeof r === "object" && !Array.isArray(r) ? r : {};
     const s = r.snapshot && typeof r.snapshot === "object" ? r.snapshot : {};
     const c = r.confidence && typeof r.confidence === "object" ? r.confidence : {};
@@ -144,7 +146,7 @@ const ARA_CORE = (function () {
       discovery_questions: arr(r.discovery_questions).map((q) => str(q)).slice(0, 5),
       objections: objs(r.objections, ["objection", "response"]).slice(0, 4),
       confidence: {
-        level: ["high", "medium", "low"].includes(lvl) ? lvl : "unknown",
+        level: ["high", "medium", "low"].includes(lvl) ? (noSearch && lvl === "high" ? "medium" : lvl) : "unknown",
         note: str(c.note, "No confidence note returned."),
         verify: arr(c.verify).map((v) => str(v)).slice(0, 6),
       },
@@ -182,7 +184,7 @@ const ARA_CORE = (function () {
       throw e;
     }
     const text = arr(cand.content && cand.content.parts).map((p) => p.text || "").join("");
-    return { result: normalizeBrief(extractJson(text)), sources: search ? extractSources(cand) : [] };
+    return { result: normalizeBrief(extractJson(text), { search }), sources: search ? extractSources(cand) : [] };
   }
 
   const isBadKey = (e) => e.status === 401 || (e.status === 400 && /api[ _-]?key/i.test(e.detail || ""));
@@ -368,7 +370,7 @@ if (typeof document !== "undefined") (function () {
 
   function render(state) {
     current = state;
-    const r = ARA_CORE.normalizeBrief(state.result);
+    const r = ARA_CORE.normalizeBrief(state.result, { search: !!state.search });
     const s = r.snapshot;
     const sources = arr(state.sources);
     const offer = state.input && state.input.offer;
@@ -483,7 +485,7 @@ if (typeof document !== "undefined") (function () {
 
   function briefToText() {
     if (!current) return "";
-    const r = ARA_CORE.normalizeBrief(current.result);
+    const r = ARA_CORE.normalizeBrief(current.result, { search: !!current.search });
     const s = r.snapshot;
     const conf = r.confidence;
     const L = [];

@@ -90,7 +90,7 @@ window.DEMO_DATA = [
         }
       ],
       "confidence": {
-        "level": "high",
+        "level": "medium",
         "note": "Gusto's core business model as an HR and payroll software provider for SMBs is well-documented and stable.",
         "verify": [
           "Exact current headcount range",
@@ -187,7 +187,7 @@ window.DEMO_DATA = [
         }
       ],
       "confidence": {
-        "level": "high",
+        "level": "medium",
         "note": "Toast is a well-known public restaurant technology company, making high-level facts reliable.",
         "verify": [
           "Current internal analytics tool priorities",
@@ -284,7 +284,7 @@ window.DEMO_DATA = [
         }
       ],
       "confidence": {
-        "level": "high",
+        "level": "medium",
         "note": "HubSpot is a well-documented public tech company, making its general business model and organizational structure reliable.",
         "verify": [
           "Current sales leadership structure and specific titles within the target division",
